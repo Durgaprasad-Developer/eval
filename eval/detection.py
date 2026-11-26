@@ -15,8 +15,8 @@ from . import config as C
 _DATE = re.compile(r"(?<!\d)(\d{1,4})[/\-.](\d{1,2})[/\-.](\d{4}|\d{1,2})(?!\d)")
 _MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
 _DATE2 = re.compile(r"(?<!\d)(\d{1,2})\s+([a-z]{3})[a-z]*\.?,?\s+(\d{4})")
-_B = r"(?<![\w\u0900-\u097f])"
-_E = r"(?![\w\u0900-\u097f])"
+_B = r"(?<![^\W_])(?<![\u0900-\u097f])"
+_E = r"(?![^\W_])(?![\u0900-\u097f])"
 
 
 def count(kind, key, text, digs):

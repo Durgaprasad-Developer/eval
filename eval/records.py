@@ -29,7 +29,7 @@ class Doc:
             self._json_tried = True
             try:
                 self._json = json.loads(self.text)
-            except ValueError:
+            except (ValueError, RecursionError):
                 self._json = None
         return self._json
 
