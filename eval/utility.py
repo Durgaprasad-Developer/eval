@@ -49,6 +49,8 @@ def get_field(dout, loc, path):
     """-> (supported, value or None). Supports col:<name> and JSON pointers (absolute or unit-relative)."""
     if dout is None:
         return True, None
+    if not path:
+        return False, None
     if path.startswith("col:") and dout._rows is not None:
         rows, col = dout._rows, path[4:]
         if not rows:
