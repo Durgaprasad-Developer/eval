@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "creo": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Creo",
+      "options": {
+        "baseURL": "https://creo.creoai.workers.dev/v1",
+        "apiKey": "{env:CREO_API_KEY}"
+      },
+      "models": {
+        "@cf/openai/gpt-oss-120b": { "name": "GPT-OSS 120B" }
+      }
+    }
+  },
+  "model": "creo/@cf/openai/gpt-oss-120b"
+}
